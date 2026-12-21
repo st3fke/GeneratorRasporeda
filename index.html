@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator rasporeda ispita</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Generator rasporeda ispita</h1>
+<p>Unesi sale, profesore, ispite i studente, pa generiši raspored.</p>
+<div class="akcije">
+  <button id="primer" type="button">Učitaj primer</button>
+  <button id="obrisi" type="button">Obriši sve</button>
+</div>
+<div id="greska" role="alert"></div>
+
+<section>
+  <h2>Sale</h2>
+  <form id="f-sala">
+    <label>Naziv <input id="sala-naziv"></label>
+    <label>Kapacitet <input id="sala-kap" type="number" min="1"></label>
+    <button>Dodaj salu</button>
+  </form>
+  <ul id="l-sale"></ul>
+</section>
+
+<section>
+  <h2>Profesori</h2>
+  <form id="f-prof">
+    <label>Ime <input id="prof-ime"></label>
+    <button>Dodaj profesora</button>
+  </form>
+  <ul id="l-prof"></ul>
+</section>
+
+<section>
+  <h2>Ispiti</h2>
+  <form id="f-ispit">
+    <label>Predmet <input id="ispit-predmet"></label>
+    <label>Profesor <select id="ispit-prof"></select></label>
+    <button>Dodaj ispit</button>
+  </form>
+  <ul id="l-ispiti"></ul>
+</section>
+
+<section>
+  <h2>Studenti</h2>
+  <form id="f-stud">
+    <label>Ime <input id="stud-ime"></label>
+    <fieldset><legend>Ispiti koje polaže</legend><div id="stud-ispiti"></div></fieldset>
+    <button>Dodaj studenta</button>
+  </form>
+  <ul id="l-stud"></ul>
+</section>
+
+<section>
+  <h2>Termini</h2>
+  <div class="red">
+    <label>Broj dana <input id="dana" type="number" min="1"></label>
+    <label>Termina po danu <input id="po-danu" type="number" min="1"></label>
+  </div>
+</section>
+
+<section>
+  <h2>Raspored</h2>
+  <div class="red">
+    <label>Algoritam
+      <select id="alg">
+        <option value="osnovni">Osnovni backtracking</option>
+        <option value="mrv">MRV</option>
+        <option value="ac3">MRV + AC-3</option>
+      </select>
+    </label>
+    <button id="go" type="button">Generiši raspored</button>
+  </div>
+  <div id="status" aria-live="polite"></div>
+  <div id="tabela"></div>
+</section>
+<script type="module" src="scripts/ui.js"></script>
+</body>
+</html>
